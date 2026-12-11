@@ -1,0 +1,87 @@
+{
+  "schema_version": "stale_type2_matched_actor_token_caps_v1",
+  "benchmark": "STALE-TypeII-Matched-Actor-Token-Caps-60",
+  "mas": {
+    "execution_contract": "five_task_agent_single_return_v1",
+    "task_agent_count": 5,
+    "returning_agent_id": "agent1",
+    "active_agent_ids": [
+      "agent2",
+      "agent3",
+      "agent4",
+      "agent5"
+    ],
+    "intra_episode_execution_mode": "deterministic_serial"
+  },
+  "dataset": {
+    "official_path": "data/stale/T1_T2_400_FULL.json",
+    "sidecar_path": "configs/shared/stale_type2_official_mas_return.json",
+    "subset_manifest_path": "configs/shared/stale_type2_stratified_subset_seed20260826_n60.json",
+    "official_records_modified": false,
+    "type": "T2",
+    "records": 60
+  },
+  "model": {
+    "api_base": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "served_model_id": "Qwen3.8-27B",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "judge": {
+    "api_base": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "served_model_id": "gpt-5.6-terra",
+    "json_response_format": true,
+    "model_timeout_seconds": 600,
+    "request_retries": 5
+  },
+  "embedding": {
+    "api_base": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "served_model_id": "Qwen3-Embedding-8B",
+    "timeout_seconds": 180,
+    "request_retries": 3
+  },
+  "budget": {
+    "actor_token_caps": [
+      500000,
+      1000000,
+      2000000
+    ],
+    "completion_reservation": 8192,
+    "zero_score_on_exhaustion": true,
+    "judge_and_embedding_logged_separately": true
+  },
+  "execution": {
+    "actor_structured_output_mode": "prompt_json",
+    "methods": [
+      "static_no_churn",
+      "memstrata",
+      "memtx",
+      "cupmem_full",
+      "trace"
+    ],
+    "extraction_chunk_max_chars": 24000,
+    "extraction_max_items_per_chunk": 16,
+    "extraction_max_tokens": 4096,
+    "governance_max_prompt_chars": 32000,
+    "governance_max_tokens": 8192,
+    "trace_dependency_mode": "session_observation_two_stage_scan_v2",
+    "trace_dependency_target_batch_size": 1,
+    "trace_dependency_max_prompt_chars": 24000,
+    "trace_dependency_scan_max_tokens": 512,
+    "trace_dependency_later_items_per_chunk": 4,
+    "trace_dependency_verification_max_tokens": 512,
+    "trace_retrieval_mode": "expand_invalidators_v1",
+    "answer_max_tokens": 4096,
+    "judge_max_tokens": 3072,
+    "retrieval_top_k_per_query": 10,
+    "retrieval_max_union_items": 30,
+    "format_retries": 3,
+    "judge_format_retries": 5,
+    "model_timeout_seconds": 600,
+    "model_retries": 5
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "memora_return_eval_spec_v1",
+  "benchmark": "Memora",
+  "manifest": "configs/shared/memora_return_confirmation_manifest.json",
+  "actor_model": "Qwen3.5-122B-A10B",
+  "judge_model": "gpt-5.6-terra",
+  "departure_fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "seed": 731,
+  "questions": 137,
+  "persona_period_clusters": 30,
+  "execution": {
+    "state_mode": "predicted",
+    "actor_max_tokens": 2048,
+    "predicted_max_tokens": 4096,
+    "predicted_predeparture_top_k": 10,
+    "predicted_absence_top_k": 14,
+    "predicted_predeparture_recency_k": 2,
+    "predicted_absence_recency_k": 4,
+    "predicted_max_sessions_per_batch": 6,
+    "predicted_base_selected_facts": 12,
+    "predicted_max_selected_facts": 16,
+    "predicted_minimum_confidence": 0.45,
+    "max_actor_view_chars": 16000
+  }
+}
